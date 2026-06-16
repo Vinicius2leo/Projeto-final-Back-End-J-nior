@@ -1,0 +1,26 @@
+services:
+  db:
+    image: mysql:8.0
+    environment:
+      MYSQL_ROOT_PASSWORD: "@Dankmemes69"
+      MYSQL_DATABASE: back_end_prova
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-p@Dankmemes69"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  app:
+    build: ./back-end-avancado-main
+    ports:
+      - "8080:8080"
+    environment:
+      DATASOURCE_URL: jdbc:mysql://db:3306/back_end_prova
+      DATASOURCE_USERNAME: root
+      DATASOURCE_PASSWORD: "@Dankmemes69"
+      JWT_SECRET: "12345678"
+    depends_on:
+      db:
+        condition: service_healthy
